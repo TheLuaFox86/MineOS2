@@ -645,10 +645,7 @@ addStage(function()
 
 		-- Adding system versions data
 		if id then
-			versions[id] = {
-				path = OSPath .. path,
-				version = version or 1,
-			}
+			
 		end
 
 		-- Create shortcut if possible
