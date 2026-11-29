@@ -15,7 +15,7 @@ local event, handlers, interruptingKeysDown, lastInterrupt = {
 
 event.interruptingFunction = event.defaultInterruptingFunction
 
-local computerPullSignal, computerUptime, mathHuge, mathMin, skipSignalType, computerPushSignal = computer.pullSignal, computer.uptime, math.huge, math.min = computer.pushSignal
+local computerPullSignal, computerUptime, mathHuge, mathMin, skipSignalType, computerPushSignal = computer.pullSignal, computer.uptime, math.huge, math.min, computer.pushSignal
 
 --------------------------------------------------------------------------------------------------------
 
