@@ -129,7 +129,7 @@ local function deserialize(text)
 end
 
 -- Clearing screen
-component.invoke(GPUAddress, "setDepth", 8)
+component.invoke(GPUAddress, "setDepth", 4)
 component.invoke(GPUAddress, "setBackground", 0xE1E1E1)
 component.invoke(GPUAddress, "fill", 1, 1, screenWidth, screenHeight, " ")
 
@@ -146,7 +146,7 @@ do
 		computer.shutdown()
 	end
 
-	if component.invoke(GPUAddress, "getDepth") < 8 then
+	if component.invoke(GPUAddress, "getDepth") <  then
 		warning("At least Tier 3 GPU and screen are required")
 	end
 

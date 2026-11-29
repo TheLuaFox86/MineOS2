@@ -15,7 +15,7 @@ local event, handlers, interruptingKeysDown, lastInterrupt = {
 
 event.interruptingFunction = event.defaultInterruptingFunction
 
-local computerPullSignal, computerUptime, mathHuge, mathMin, skipSignalType = computer.pullSignal, computer.uptime, math.huge, math.min
+local computerPullSignal, computerUptime, mathHuge, mathMin, skipSignalType, computerPushSignal = computer.pullSignal, computer.uptime, math.huge, math.min = computer.pushSignal
 
 --------------------------------------------------------------------------------------------------------
 
@@ -135,6 +135,9 @@ function event.sleep(time)
 	until computerUptime() >= deadline
 end
 
+function event.push(...)
+	return computerPushSignal(...)
+end
 --------------------------------------------------------------------------------------------------------
 
 return event

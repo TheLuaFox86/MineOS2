@@ -7,6 +7,7 @@ local screen = require("Screen")
 local paths = require("Paths")
 local text = require("Text")
 local number = require("Number")
+local onTouch = require("Applications.Settings.app.Modules.40_Users.Main").onTouch
 
 -----------------------------------------------------------------------------------------
 
@@ -600,6 +601,11 @@ local function pressableHandlePress(workspace, pressable, ...)
 	if pressable.onTouch then
 		pressable.onTouch(workspace, pressable, ...)
 	end
+	if pressable._touches then
+		for k, v in pairs(pressable._touches) do
+			v(workspace, pressable, ...)
+		end
+	end
 end
 
 local function pressableEventHandler(workspace, pressable, e1, ...)
@@ -670,7 +676,6 @@ local function buttonPress(button, workspace, object, ...)
 			if button.onTouch then
 				button.onTouch(workspace, button, table.unpack(eventData))
 			end
-
 			animation:remove()
 
 			if not button.switchMode then
@@ -928,7 +933,7 @@ function GUI.actionButtons(x, y, fatSymbol)
 	container.close = container:addChild(GUI.button(1, 1, 1, 1, nil, 0xFF4940, nil, 0x992400, symbol))
 	container.minimize = container:addChild(GUI.button(3, 1, 1, 1, nil, 0xFFB640, nil, 0x996D00, symbol))
 	container.maximize = container:addChild(GUI.button(5, 1, 1, 1, nil, 0x00B640, nil, 0x006D40, symbol))
-
+		
 	return container
 end
 

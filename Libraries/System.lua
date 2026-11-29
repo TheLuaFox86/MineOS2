@@ -3654,7 +3654,38 @@ function system.addConsoleWindow()
 		GUI.alert(data)
 	end
 end
-
+function system.createIoInstance(window)
+	local out = {win=window}
+	out.write = function(self,str)
+		event.push("termOutput", self.win.id, tostring(str))
+	end
+	local handles = {}
+	local overrideWindowRemove = out.win.remove
+	out.win.remove = function(...)
+		for _, v in ipairs(handles) do
+			event.removeHandler(v)
+		end
+		out.win = nil
+		overrideWindowRemove(...)
+	end
+	out.addInputListener = function(self, callback)
+		local winid = self.win.id
+		a = event.addHandler(function(name, id, ...)
+			if name == "termInput" and id == winid then
+				self.win.reading = false
+				local ok, r = pcall(callback, ...)
+				if not ok and r then
+					self:write("ERROR IN INPUT CALLBACK: " .. r .. "\n")
+				end
+			end
+		end)
+		table.insert(handles, a)
+		return a
+	end
+	out.startReading = function(self)
+		self.win.reading = true
+	end
+end
 --------------------------------------------------------------------------------
 
 -- Keeping temporary file's last modified timestamp as boot timestamp
@@ -3667,6 +3698,17 @@ do
 end
 
 -- Global print() function for debugging
+--
+local iostream
+local function openwin(...)
+	if not system.consoleWindow then
+		system.consoleWindow = system.addConsoleWindow()
+		iostream = system.createIoInstance(system.consoleWindow)
+		workspace:draw()
+		system.consoleWindow:focus()
+	end
+end
+
 _G.print = function(...)
 	if not system.consoleWindow then
 		system.consoleWindow = system.addConsoleWindow()
@@ -3696,11 +3738,12 @@ _G.print = function(...)
 	end
 
 	args = table.concat(args, " ")
-	
-	system.consoleWindow:addLine(args)
-	system.consoleWindow:focus()
+	iostream:write(args)
 end
 
+_G.input = function(callback)
+	iostream:addInputListener(callback)
+end
 --------------------------------------------------------------------------------
 
 return system

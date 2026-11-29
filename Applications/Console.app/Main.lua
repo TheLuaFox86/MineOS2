@@ -4,7 +4,7 @@ local system = require("System")
 local keyboard = require("Keyboard")
 local screen = require("Screen")
 local text = require("Text")
-
+local event = require("Event")
 ---------------------------------------------------------------------------------
 
 local workspace, window, menu = system.addWindow(GUI.filledWindow(1, 1, 82, 28, 0x000000))
@@ -42,8 +42,12 @@ end
 local overrideWindowEventHandler = window.eventHandler
 window.eventHandler = function(workspace, window, ...)
 	local e = {...}
-    if e[1] == "text" then
-		
+    if e[1] == "termOutput" then
+		if e[2] == window.id then
+			for _, v in ipairs(string.split(e[3], "\n")) do
+				window.addLine(v)
+			end
+		end
 	elseif e[1] == "scroll" then
 		lineFrom = lineFrom + (e[5] > 0 and -1 or 1)
 
@@ -55,9 +59,10 @@ window.eventHandler = function(workspace, window, ...)
 
 		workspace:draw()
 
-	elseif e[1] == "key_down" and workspace.focusedObject == window then
+	elseif e[1] == "key_down" and (workspace.focusedObject == window and window.reading) then
 		-- Return
 		if e[4] == 28 then
+			event.push("termInput", window.id, input)
 			window:addLine("> " .. input)
 			input = ""
 		
