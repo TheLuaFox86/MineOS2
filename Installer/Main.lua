@@ -1,4 +1,6 @@
-
+--[[
+	My Custom Shit
+--]]
 -- Checking for required components
 local function getComponentAddress(name)
 	return component.list(name)() or error("Required " .. name .. " component is missing")
