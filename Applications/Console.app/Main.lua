@@ -42,8 +42,9 @@ end
 local overrideWindowEventHandler = window.eventHandler
 window.eventHandler = function(workspace, window, ...)
 	local e = {...}
-
-	if e[1] == "scroll" then
+    if e[1] == "text" then
+		
+	elseif e[1] == "scroll" then
 		lineFrom = lineFrom + (e[5] > 0 and -1 or 1)
 
 		if lineFrom < 1 then
@@ -78,7 +79,7 @@ window.onResize = function(newWidth, newHeight)
 	window.backgroundPanel.width, window.backgroundPanel.height = newWidth, newHeight
 	display.width, display.height = newWidth - 2, newHeight - 3
 end
-
+window.id = math.random(1, 99999)
 ---------------------------------------------------------------------------------
 
 window.onResize(window.width, window.height)
