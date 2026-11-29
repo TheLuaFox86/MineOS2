@@ -146,7 +146,7 @@ do
 		computer.shutdown()
 	end
 
-	if component.invoke(GPUAddress, "getDepth") <  then
+	if component.invoke(GPUAddress, "getDepth") < 3 then
 		warning("At least Tier 3 GPU and screen are required")
 	end
 
