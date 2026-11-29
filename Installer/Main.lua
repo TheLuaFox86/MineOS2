@@ -13,7 +13,7 @@ local EEPROMAddress, internetAddress, GPUAddress =
 component.invoke(GPUAddress, "bind", getComponentAddress("screen"))
 local screenWidth, screenHeight = component.invoke(GPUAddress, "getResolution")
 
-local repositoryURL = "https://theluafox86.github.io/MineOS2"
+local repositoryURL = "https://theluafox86.github.io/MineOS2/"
 local installerURL = "Installer/"
 local EFIURL = "EFI/Minified.lua"
 
